@@ -1,0 +1,23 @@
+name: Build IPA
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - run: |
+          xcodebuild -project Flotari.xcodeproj -scheme Flotari -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build
+      - run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/Flotari.app Payload/
+          zip -r Flotari.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Flotari-ipa
+          path: Flotari.ipa
