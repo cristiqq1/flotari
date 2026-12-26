@@ -1,0 +1,21 @@
+name: Flotari
+options:
+  bundleIdPrefix: com.cornetel
+targets:
+  Flotari:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [App.swift]
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Flotari
+        NSCameraUsageDescription: Camera este folosita pentru a numara flotarile.
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cornetel.flotari
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
